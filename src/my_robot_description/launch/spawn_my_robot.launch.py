@@ -5,13 +5,14 @@ from launch.conditions import IfCondition
 from launch.launch_description_sources import PythonLaunchDescriptionSource
 from launch.substitutions import LaunchConfiguration, PathJoinSubstitution, Command
 from launch_ros.actions import Node
+from launch_ros.parameter_descriptions import ParameterValue
 from ament_index_python.packages import get_package_share_directory
 
 def generate_launch_description():
     my_pkg = get_package_share_directory('my_robot_description')
     rviz_config = os.path.join(my_pkg, 'rviz', 'rviz.rviz')
     gazebo_models_path, ignore_last_dir = os.path.split(my_pkg)
-    os.environ["GZ_SIM_RESOURCE_PATH"] += os.pathsep + gazebo_models_path
+    os.environ["GZ_SIM_RESOURCE_PATH"] = os.environ.get("GZ_SIM_RESOURCE_PATH", "") + os.pathsep + gazebo_models_path
 
     rviz_launch_arg = DeclareLaunchArgument(
         name='rviz', default_value='true',
@@ -80,7 +81,7 @@ def generate_launch_description():
         name='robot_state_publisher',
         output='screen',
         parameters=[
-            {'robot_description': Command(['xacro', ' ', urdf_file_path]),
+            {'robot_description': ParameterValue(Command(['xacro', ' ', urdf_file_path]),value_type=str),
              'use_sim_time': True},
         ],
         remappings=[
@@ -88,6 +89,33 @@ def generate_launch_description():
             ('/tf_static', 'tf_static')
         ]
     )
+
+    # Node to bridge messages like /cmd_vel and /odom
+    gz_bridge_node = Node(
+        package="ros_gz_bridge",
+        executable="parameter_bridge",
+        arguments=[
+            "/clock@rosgraph_msgs/msg/Clock[gz.msgs.Clock",
+            "/cmd_vel@geometry_msgs/msg/Twist@gz.msgs.Twist",
+            "/odom@nav_msgs/msg/Odometry@gz.msgs.Odometry",
+            "/joint_states@sensor_msgs/msg/JointState@gz.msgs.Model",
+            "/tf@tf2_msgs/msg/TFMessage@gz.msgs.Pose_V"
+        ],
+        output="screen",
+        parameters=[
+            {'use_sim_time': True},
+        ]
+    )
+
+    # Trajectory node from Mogi_ROS
+    trajectory_node = Node(
+        package='mogi_trajectory_server',
+        executable='mogi_trajectory_server',
+        name='mogi_trajectory_server',
+        parameters=[{'reference_frame_id': 'odom',
+                    'robot_frame_id': 'base_footprint',
+                    'use_sim_time': True}]
+)
 
     ldo = LaunchDescription()
     ldo.add_action(rviz_launch_arg)
@@ -97,5 +125,7 @@ def generate_launch_description():
     ldo.add_action(robot_state_publisher_node)
     ldo.add_action(spawn_urdf_node)
     ldo.add_action(rviz_launch)
+    ldo.add_action(gz_bridge_node)
+    ldo.add_action(trajectory_node)
 
     return ldo
