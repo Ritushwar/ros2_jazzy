@@ -129,4 +129,35 @@
 
   <!-- STEP 4 - RViz colors -->
   <xacro:include filename="$(find my_robot_description)/urdf/materials.xacro" />
+
+   <!-- STEP 5 - Gazebo plugin -->
+  <xacro:include filename="$(find my_robot_description)/urdf/my_bot.gazebo" />
+
+    <!-- STEP 6 - Gazebo frictions and colors -->
+  <gazebo reference="left_wheel">
+    <mu1>0.6</mu1>
+    <mu2>0.6</mu2>
+    <kp>1000000.0</kp>
+    <kd>100.0</kd>
+    <minDepth>0.0001</minDepth>
+    <maxVel>1.0</maxVel>
+  </gazebo>
+
+  <gazebo reference="right_wheel">
+    <mu1>0.6</mu1>
+    <mu2>0.6</mu2>
+    <kp>1000000.0</kp>
+    <kd>100.0</kd>
+    <minDepth>0.0001</minDepth>
+    <maxVel>1.0</maxVel>
+  </gazebo>
+
+  <gazebo reference="base_link">
+    <mu1>0.000002</mu1>
+    <mu2>0.000002</mu2>
+  </gazebo>
+
+  <gazebo reference="caster_wheel">
+    <mu1>0.0</mu1><mu2>0.0</mu2>
+  </gazebo>
 </robot>
