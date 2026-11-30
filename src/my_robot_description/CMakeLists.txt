@@ -24,8 +24,14 @@ if(BUILD_TESTING)
   ament_lint_auto_find_test_dependencies()
 endif()
 
-install(DIRECTORY urdf meshes launch config rviz worlds model
+install(DIRECTORY urdf meshes launch config rviz worlds model maps gazebo_models
   DESTINATION share/${PROJECT_NAME}
+)
+
+
+install(PROGRAMS
+  scripts/joystick_control.py
+  DESTINATION lib/${PROJECT_NAME}
 )
 
 ament_package()
