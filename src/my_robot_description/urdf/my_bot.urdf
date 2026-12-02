@@ -106,7 +106,7 @@
       <inertia ixx="0.000147" ixy="0" ixz="0" iyy="0.000147" iyz="0" izz="0.000147"/>
     </inertial>
     <collision>
-      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <origin xyz="0.1 0 0" rpy="0 0 0"/>
       <geometry>
         <sphere radius="0.035"/>
       </geometry>
@@ -159,5 +159,60 @@
 
   <gazebo reference="caster_wheel">
     <mu1>0.0</mu1><mu2>0.0</mu2>
+  </gazebo>
+
+  <!-- STEP 7 - Adding Sensors -->
+  <!-- ========== LIDAR Sensor ============-->
+  <link name="lidar_link">
+    <visual>
+        <geometry><cylinder radius="0.06" length="0.04"/></geometry>
+        <origin xyz="0 0 0" rpy="0 0 0"/>
+        <material name="lidar_black"><color rgba="0.1 0.1 0.1 1.0"/></material>
+    </visual>
+    <collision>
+      <geometry><cylinder radius="0.06" length="0.04"/></geometry>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+    </collision>
+    <inertial>
+      <mass value="0.1"/>
+      <inertia ixx="0.00006" ixy="0" ixz="0" iyy="0.00006" iyz="0" izz="0.00008"/>
+    </inertial>
+  </link>
+
+  <joint name="lidar_joint" type="fixed">
+    <parent link="base_link"/>
+    <child link="lidar_link"/>
+    <origin xyz="-0.02 0 0.07" rpy="0 0 0"/>
+  </joint>
+
+  <gazebo reference="lidar_link">
+    <material>Gazebo/Red</material>
+  </gazebo>
+
+  <!-- ========== IMU Sensor ============-->
+  <link name="imu_link">
+    <visual>
+        <geometry><box size="0.06 0.04 0.03"/></geometry>
+        <origin xyz="0 0 0" rpy="0 0 0"/>
+        <material name="imu_black"><color rgba="0.1 0.1 0.1 1.0"/></material>
+    </visual>
+    <collision>
+      <geometry><box size="0.08 0.06 0.03"/></geometry>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+    </collision>
+    <inertial>
+      <mass value="0.01"/>
+      <inertia ixx="0.000006" ixy="0" ixz="0" iyy="0.000006" iyz="0" izz="0.000008"/>
+    </inertial>
+  </link>
+
+  <joint name="imu_joint" type="fixed">
+    <parent link="base_link"/>
+    <child link="imu_link"/>
+    <origin xyz="0.09 0 0.05" rpy="0 0 0"/>
+  </joint>
+
+  <gazebo reference="imu_link">
+    <material>Gazebo/Red</material>
   </gazebo>
 </robot>
