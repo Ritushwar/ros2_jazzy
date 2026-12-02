@@ -147,7 +147,7 @@ def generate_launch_description():
     interactive_marker_config_file_path = os.path.join(
         get_package_share_directory('interactive_marker_twist_server'),
         'config',
-        'linear.yaml'
+        'planar.yaml'
     )
 
     interactive_marker_twist_server_node = Node(
