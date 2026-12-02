@@ -91,18 +91,25 @@ def generate_launch_description():
     )
 
     # Node to bridge messages like /cmd_vel and /odom
+    gz_bridge_params_path = os.path.join(
+        get_package_share_directory("my_robot_description"),
+        "config",
+        "gz_bridge.yaml"
+    )
+
     gz_bridge_node = Node(
         package="ros_gz_bridge",
         executable="parameter_bridge",
         arguments=[
-            "/clock@rosgraph_msgs/msg/Clock[gz.msgs.Clock",
-            "/cmd_vel@geometry_msgs/msg/Twist@gz.msgs.Twist",
-            "/odom@nav_msgs/msg/Odometry@gz.msgs.Odometry",
-            "/joint_states@sensor_msgs/msg/JointState@gz.msgs.Model",
-            # "/tf@tf2_msgs/msg/TFMessage@gz.msgs.Pose_V",
-            "/scan@sensor_msgs/msg/LaserScan[gz.msgs.LaserScan",
-            "imu@sensor_msgs/msg/Imu@gz.msgs.IMU"
-
+            # "/clock@rosgraph_msgs/msg/Clock[gz.msgs.Clock",
+            # "/cmd_vel@geometry_msgs/msg/Twist@gz.msgs.Twist",
+            # "/odom@nav_msgs/msg/Odometry@gz.msgs.Odometry",
+            # "/joint_states@sensor_msgs/msg/JointState@gz.msgs.Model",
+            # # "/tf@tf2_msgs/msg/TFMessage@gz.msgs.Pose_V",
+            # "/scan@sensor_msgs/msg/LaserScan[gz.msgs.LaserScan",
+            # "imu@sensor_msgs/msg/Imu@gz.msgs.IMU"
+            '--ros-args', '-p',
+            f'config_file:={gz_bridge_params_path}'
         ],
         output="screen",
         parameters=[
