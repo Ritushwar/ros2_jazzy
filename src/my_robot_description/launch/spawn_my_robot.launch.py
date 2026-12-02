@@ -116,7 +116,6 @@ def generate_launch_description():
             {'use_sim_time': True},
         ]
     )
-
     # Trajectory node from Mogi_ROS
     trajectory_node = Node(
         package='mogi_trajectory_server',
@@ -145,6 +144,20 @@ def generate_launch_description():
                     {'odometry_topic': 'odom'}]
     )
 
+    interactive_marker_config_file_path = os.path.join(
+        get_package_share_directory('interactive_marker_twist_server'),
+        'config',
+        'linear.yaml'
+    )
+
+    interactive_marker_twist_server_node = Node(
+        package='interactive_marker_twist_server',
+        executable='marker_server',
+        name='twist_server_node',
+        parameters=[interactive_marker_config_file_path],
+        output='screen',
+    )
+
     ldo = LaunchDescription()
     ldo.add_action(rviz_launch_arg)
     ldo.add_action(world_arg)
@@ -157,5 +170,6 @@ def generate_launch_description():
     ldo.add_action(trajectory_node)
     ldo.add_action(ekf_node)
     ldo.add_action(trajectory_odom_topic_node)
+    ldo.add_action(interactive_marker_twist_server_node)
 
     return ldo
