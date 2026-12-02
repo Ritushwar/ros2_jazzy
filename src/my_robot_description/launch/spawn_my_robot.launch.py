@@ -99,7 +99,10 @@ def generate_launch_description():
             "/cmd_vel@geometry_msgs/msg/Twist@gz.msgs.Twist",
             "/odom@nav_msgs/msg/Odometry@gz.msgs.Odometry",
             "/joint_states@sensor_msgs/msg/JointState@gz.msgs.Model",
-            "/tf@tf2_msgs/msg/TFMessage@gz.msgs.Pose_V"
+            # "/tf@tf2_msgs/msg/TFMessage@gz.msgs.Pose_V",
+            "/scan@sensor_msgs/msg/LaserScan[gz.msgs.LaserScan",
+            "imu@sensor_msgs/msg/Imu@gz.msgs.IMU"
+
         ],
         output="screen",
         parameters=[
@@ -115,7 +118,25 @@ def generate_launch_description():
         parameters=[{'reference_frame_id': 'odom',
                     'robot_frame_id': 'base_footprint',
                     'use_sim_time': True}]
-)
+    )
+
+    ekf_node = Node(
+        package='robot_localization',
+        executable='ekf_node',
+        name='ekf_filter_node',
+        output='screen',
+        parameters=[
+            os.path.join(my_pkg, 'config', 'ekf.yaml'),
+            {'use_sim_time': True},
+             ]
+    )
+    trajectory_odom_topic_node = Node(
+        package='mogi_trajectory_server',
+        executable='mogi_trajectory_server_topic_based',
+        name='mogi_trajectory_server_odom_topic',
+        parameters=[{'trajectory_topic': 'trajectory_raw'},
+                    {'odometry_topic': 'odom'}]
+    )
 
     ldo = LaunchDescription()
     ldo.add_action(rviz_launch_arg)
@@ -127,5 +148,7 @@ def generate_launch_description():
     ldo.add_action(rviz_launch)
     ldo.add_action(gz_bridge_node)
     ldo.add_action(trajectory_node)
+    ldo.add_action(ekf_node)
+    ldo.add_action(trajectory_odom_topic_node)
 
     return ldo
