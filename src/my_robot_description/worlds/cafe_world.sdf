@@ -35,7 +35,7 @@
 
     <!-- Cafe from Gazebo Fuel (downloaded on first run, then cached) -->
     <include>
-      <uri>src/my_robot_description/model/cafe</uri>
+      <uri>src/my_robot_description/gazebo_models/cafe</uri>
       <name>cafe</name>
       <pose>0 0 0 0 0 0</pose>
     </include>
