@@ -19,7 +19,7 @@ def generate_launch_description():
     )
 
     rviz_config_arg = DeclareLaunchArgument(
-        'rviz_config', default_value='mapping.rviz',
+        'rviz_config', default_value='navigation.rviz',
         description='RViz config file'
     )
 
@@ -42,19 +42,19 @@ def generate_launch_description():
     )
 
     localization_params_path = os.path.join(
-        get_package_share_directory('bme_ros2_navigation'),
+        get_package_share_directory('my_robot_description'),
         'config',
         'amcl_localization.yaml'
     )
 
     navigation_params_path = os.path.join(
-        get_package_share_directory('bme_ros2_navigation'),
+        get_package_share_directory('my_robot_description'),
         'config',
         'navigation.yaml'
     )
 
     map_file_path = os.path.join(
-        get_package_share_directory('bme_ros2_navigation'),
+        get_package_share_directory('my_robot_description'),
         'maps',
         'cafe_map_demo.yaml'
     )
