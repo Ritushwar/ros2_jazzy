@@ -31,7 +31,6 @@ install(DIRECTORY urdf meshes launch config rviz worlds maps gazebo_models
 
 install(PROGRAMS
   scripts/joystick_control.py
-  scripts/cmd_vel_udp_bridge.py
   DESTINATION lib/${PROJECT_NAME}
 )
 
